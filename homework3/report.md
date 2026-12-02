@@ -6,8 +6,8 @@
 ### 解題策略
 本次作業採用階層式的模板（template）設計，並使用帶有表頭節點（header node）的環狀鏈結串列（Circular Linked List）來表示與運算一元多項式，主要架構由底層至高層分為四個部分：
 Term 結構：儲存多項式每一項的資料，包含：
--coef：表示多項式的整數係數。
--exp：表示多項式的次方（輸入時由大到小排列）。
+- `coef`：表示多項式的整數係數。
+- `exp`：表示多項式的次方（輸入時由大到小排列）。
 ChainNode<T> 類別：表示鏈結串列的單一節點，包含資料欄位 data 與指向下一個節點的指標 link。
 Chain<T> 與 ChainIterator<T> 類別：
 Chain<T> 使用表頭節點 header 維護環狀串列結構（空串列時 header->link == header），並提供尾端插入（push_back）、清空節點（clearDataNodes）以及取得起點與終點的 Begin()、End() 函式。
