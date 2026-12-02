@@ -1,20 +1,20 @@
 # 41443138
-作業一
+作業
 
 ## 解題說明
 
 ### 解題策略
-使用 Term 類別儲存多項式的每一項資料，包含：
-- `coef`：表示多項式的係數。
-- `exp`：表示多項式的次方。
-\n 使用 Polynomial 類別管理整個多項式，主要資料成員如下：
-- `termArray`：使用動態陣列儲存多項式的各項資料。
-- `capacity`：表示目前陣列可以儲存的容量。
-- `terms`：表示目前多項式有幾個非零項。  
-本次作業使用運算子多載，讓多項式可以直接進行輸入與輸出
-- `operator>>`：讓使用者輸入多項式的項數、係數及次方。
-- `operator<<`：將多項式以正常數學格式顯示。
-- 另外使用 friend，讓輸入及輸出函式可以存取 Polynomial 和 Term 的 private 資料。
+本次作業採用階層式的模板（template）設計，並使用帶有表頭節點（header node）的環狀鏈結串列（Circular Linked List）來表示與運算一元多項式，主要架構由底層至高層分為四個部分：
+Term 結構：儲存多項式每一項的資料，包含：
+-coef：表示多項式的整數係數。
+-exp：表示多項式的次方（輸入時由大到小排列）。
+ChainNode<T> 類別：表示鏈結串列的單一節點，包含資料欄位 data 與指向下一個節點的指標 link。
+Chain<T> 與 ChainIterator<T> 類別：
+Chain<T> 使用表頭節點 header 維護環狀串列結構（空串列時 header->link == header），並提供尾端插入（push_back）、清空節點（clearDataNodes）以及取得起點與終點的 Begin()、End() 函式。
+ChainIterator<T> 封裝節點指標走訪邏輯，透過多載 *、->、++、==、!= 運算子，讓外部可以像指標一樣走訪環狀串列。
+Polynomial<T> 類別：內部封裝 Chain<Term> 物件 poly 來管理多項式各項，並實作：
+Rule of Three：複製建構子（Copy Constructor）、指派運算子（operator=）與解構子（Destructor），確保動態配置的節點能安全複製與釋放。
+運算子多載：實作輸入（operator>>）、輸出（operator<<）、加法（operator+）、減法（operator-）、乘法（operator*）與代值計算（Evaluate），並使用 friend 讓輸入與輸出函式能夠
 
 ## 程式實作
 
